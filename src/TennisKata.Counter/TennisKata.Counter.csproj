@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>TennisKata.Counter</RootNamespace>
+    <AssemblyName>TennisKata.Counter</AssemblyName>
+  </PropertyGroup>
+</Project>

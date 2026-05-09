@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>TennisKata.StateMachine</RootNamespace>
+    <AssemblyName>TennisKata.StateMachine</AssemblyName>
+  </PropertyGroup>
+</Project>
