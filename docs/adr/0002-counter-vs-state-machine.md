@@ -1,4 +1,4 @@
-# 2. Implement Tennis Kata twice â€” counter and state-machine
+# 2. Implement Tennis Kata twice — counter and state-machine
 
 Date: 2026-05-09
 
@@ -24,6 +24,10 @@ The two source projects do **not** reference each other and do **not** share a p
 ## Consequences
 
 - Some duplication (e.g. `Player` enum) across the two source projects. Accepted: the projects are conceptually two separate solutions, related only by behaviour.
-- The repo communicates a strong design message â€” separation, equivalence, and discipline about what''s shared versus what''s parallel.
+- The repo communicates a strong design message — separation, equivalence, and discipline about what's shared versus what's parallel.
 - A third test project is needed; the cost is small and the value (catching drift between implementations) is high.
 - See `docs/comparison.md` for the substantive analysis comparing the two approaches.
+
+## Notes from implementation
+
+During the first build, the shared equivalence tests in `TennisKata.Shared.Tests` caught a divergence: the state machine emitted `"Forty-Forty"` for the same input where the counter emitted `"Deuce"`. Root cause was that `Normal(Forty, Forty)` and `Deuce` were two representations of the same situation, with no canonicalisation. Fixed by adding a `Normal.Create` static factory that returns `Deuce` whenever both arguments are `Forty`; all internal transitions route through `Create`. This vindicates the decision to maintain shared equivalence tests — without them, the divergence would likely have shipped. See `docs/comparison.md` for the substantive trade-off discussion.

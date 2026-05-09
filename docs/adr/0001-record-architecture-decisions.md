@@ -12,7 +12,7 @@ This is a learning artefact as well as a working solution. Decisions made here a
 
 ## Decision
 
-We will record significant architecture decisions as ADRs in `docs/adr/`, numbered sequentially, following [Michael Nygard''s lightweight format](https://adr.github.io/madr/).
+We will record significant architecture decisions as ADRs in `docs/adr/`, numbered sequentially, following [Michael Nygard's lightweight format](https://adr.github.io/madr/).
 
 ## Consequences
 

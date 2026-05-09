@@ -8,11 +8,11 @@ Accepted.
 
 ## Context
 
-The Tennis Kata is a classic TDD exercise. NaÃ¯ve test orders ("write tests as you think of them") produce messier implementations than deliberate orders ("simplest case outward"). Furthermore, with two parallel implementations, we want a test layer that proves they agree.
+The Tennis Kata is a classic TDD exercise. Naïve test orders ("write tests as you think of them") produce messier implementations than deliberate orders ("simplest case outward"). Furthermore, with two parallel implementations, we want a test layer that proves they agree.
 
 ## Decision
 
-1. **Per-implementation unit tests** in each test project, ordered from the simplest case outward (Love-Love â†’ 1-0 â†’ 4-0 â†’ 3-3 â†’ 4-3 â†’ 5-3 â†’ ...).
+1. **Per-implementation unit tests** in each test project, ordered from the simplest case outward (Love-Love → 1-0 → 4-0 → 3-3 → 4-3 → 5-3 → ...).
 2. **Shared behavioural-equivalence tests** in `TennisKata.Shared.Tests`, including both fixed sample sequences and a randomised property-style fuzz (200 random games, agreement asserted at every step).
 3. **FluentAssertions** for readable failure messages.
 4. **xUnit** as the test runner, consistent with .NET community practice.
